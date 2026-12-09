@@ -1,4 +1,4 @@
-# PROJECT.md
+# Contributing
 
 UsCmdRelay is a small server that runs pre-defined commands on a host on behalf of authenticated clients, over plain TCP and HTTP. It is a command executor, not a remote shell, and is meant for trusted networks. How to configure and use it is in `README.md`; this file is about how the project is built and changed.
 

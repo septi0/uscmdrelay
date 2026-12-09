@@ -23,19 +23,14 @@ It listens on plain TCP and on HTTP (typically for webhooks), and both follow th
 - Python 3.10 or newer
 - Linux
 
+On Debian or Ubuntu: `apt install python3-venv`.
+
 ## Installation
 
 ```
-pip install --upgrade <git-repo>
-```
-
-or from a checkout, without installing:
-
-```
-git clone <git-repo>
-cd <git-repo>
-pip install -r requirements.txt
-./run.py <parameters>
+python3 -m venv /opt/uscmdrelay
+/opt/uscmdrelay/bin/pip install git+https://github.com/septi0/uscmdrelay.git@v1.1.0
+ln -s /opt/uscmdrelay/bin/uscmdrelay /usr/local/bin/uscmdrelay
 ```
 
 ## Quick start
@@ -277,11 +272,11 @@ A wrong key, a key without access to the cluster and a blocked address all get t
 
 ## Systemd service
 
-Copy `uscmdrelay.sample.service` to `/etc/systemd/system/uscmdrelay.service`, adjusting `ExecStart` to the installation method and `User=` to the account commands should run as. Then:
+Copy [uscmdrelay.sample.service](uscmdrelay.sample.service) to `/etc/systemd/system/uscmdrelay.service`, adjusting `User=` to the account commands should run as. Then:
 
 ```
 systemctl daemon-reload
-systemctl enable --now uscmdrelay.service
+systemctl enable --now uscmdrelay
 ```
 
 Keep `KillMode=mixed` from the sample: with systemd's default, a stop sends SIGTERM to running commands at once instead of letting them finish. `TimeoutStopSec` must be longer than `shutdown_timeout` plus 15 seconds, so running commands can be stopped cleanly.
@@ -296,4 +291,4 @@ This software is provided as is, without any warranty. Use at your own risk. The
 
 ## License
 
-This software is licensed under the GNU GPL v3 license. See the LICENSE file for more information.
+This software is licensed under the GNU GPL v3 or later. See the LICENSE file for more information.

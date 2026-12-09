@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0 (2026-12-09)
+
+- Packaging moved to `pyproject.toml`. Install with pip into a virtualenv as the README shows; the standalone checkout with `requirements.txt` is no longer documented.
+- The sample systemd service runs `/opt/uscmdrelay/bin/uscmdrelay`, the virtualenv the README installs. Update an installed unit from it.
+- The contributor guide is `CONTRIBUTING.md`, was `PROJECT.md`.
+
 ## 1.0.2 (2026-11-08)
 
 - A `when` regex on a list now matches when any item does, for example `repository.topics: 'docker-app'`.

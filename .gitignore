@@ -8,3 +8,4 @@ __pycache__/
 .env
 venv/
 .pytest_cache/
+.claude/settings.local.json

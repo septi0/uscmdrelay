@@ -8,7 +8,7 @@ StartLimitBurst=3
 Type=simple
 User=root
 Group=root
-ExecStart=/usr/bin/uscmdrelay --log=/var/log/uscmdrelay/uscmdrelay.log serve
+ExecStart=/opt/uscmdrelay/bin/uscmdrelay --log=/var/log/uscmdrelay/uscmdrelay.log serve
 ExecReload=/bin/kill -HUP $MAINPID
 # only the service gets SIGTERM on stop, so running commands get time to finish
 KillMode=mixed
